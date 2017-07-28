@@ -1,8 +1,10 @@
-# Python
-
 ## discord.py
 
+[Click here to view the library.](https://github.com/Rapptz/discord.py/tree/rewrite)
+
 ### Server Dumper (By jakeoid#6284/@jakeoid)
+
+Using the rewrite of discord.py this script will create a user client, automatically shard it and then dump to a json file (in the same folder in which you ran this script) called aptly after your bot something that you can just as easily reupload to the server.
 
 ```py
 """
