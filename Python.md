@@ -4,7 +4,7 @@
 
 ### Server Dumper (By jakeoid#6284/@jakeoid)
 
-```
+```py
 """
 
 BOTLIST DUMPER.
