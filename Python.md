@@ -36,6 +36,7 @@ info = "\u001b[0m[ \u001b[32;1mINFO \u001b[0m]"
 # EDITME
 token = ""
 trigger_amt = 0.6
+minimum_users = 10
 
 print(f'{info} The bot has begun, give it some time to run.')
 
@@ -48,7 +49,7 @@ async def on_ready():
 
     for guild in [guild for guild in client.guilds if len(list(filter(lambda member: member.bot, guild.members))) / len(guild.members) >= trigger_amt]:
 
-        if guild.id not in ignore_guilds:
+        if guild.id not in ignore_guilds and len(guild.members) > minimum_users:
 
             print(f'{info} Dumping information for {guild.name} ({guild.id})')
 
@@ -60,13 +61,13 @@ async def on_ready():
 
     print(f'{info} Generating JSON file..')
 
-    json_output = {}
+    json_output = []
 
     for guild in blacklist:
 
         ts = time.time()
 
-        json_output[str(guild.id)] = {
+        json_output.append({
             'id': guild.id,
             'name': guild.name,
             'totalMembers': len(guild.members),
@@ -75,10 +76,11 @@ async def on_ready():
             'percentageBots': len(list(filter(lambda m: m.bot, guild.members))) / len(guild.members),
             'timestamp': datetime.datetime.fromtimestamp(ts).strftime('%Y-%m-%dT%H:%M:%S-%H:%M'),
             'icon': guild.icon_url
-        }
+        })
 
     with open(f'{client.user.name.lower()}.json', 'w') as outfile:
-        json.dump(json_output, outfile, ensure_ascii=False)
+        json.dump(json_output, outfile, ensure_ascii=False,
+                  indent=4, sort_keys=True)
 
     print(f'{info} Finished dumping servers for {client.user.name}#{client.user.discriminator}!')
 
